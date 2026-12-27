@@ -4,13 +4,13 @@
 
 **Full-Stack Developer on the Social Embeddedness team at Arizona State University**
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/ananthsekar) [![Email Ananth](https://img.shields.io/badge/Email-ASU-8C1D40?style=for-the-badge&logo=gmail&logoColor=white)](mailto:asunda45@asu.edu) [![GitHub repositories](https://img.shields.io/badge/GitHub-Repositories-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ananthsekar007?tab=repositories)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/ananthsekar) [![Email Ananth](https://img.shields.io/badge/Email-Gmail-8C1D40?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ananthsundararajansekar@gmail.com) [![GitHub repositories](https://img.shields.io/badge/GitHub-Repositories-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/ananthsekar007?tab=repositories)
 
 </div>
 
 At ASU, I work as a forward-deployed engineer with nonprofits and community partners. I visit their offices, learn how staff do their work, and plan and deliver projects with them. Depending on the problem, that can mean systems engineering, cloud infrastructure, networking, or AI.
 
-I also develop Collaboratory, a platform by Avviato Inc., where I build Go services, React interfaces, and AI features and deploy them on Kubernetes. My background spans full-stack development, cloud and DevOps engineering, large-scale cloud migrations, and AI engineering. I’m pursuing my MS in Computer Science at ASU, with a focus on distributed systems and ML serving.
+I also develop **Collaboratory**, a platform by Avviato Inc., where I build Go services, React interfaces, and AI features and deploy them on Kubernetes. My background spans full-stack development, cloud and DevOps engineering, large-scale cloud migrations, and AI engineering. I’m pursuing my MS in Computer Science at ASU, with a focus on distributed systems and ML serving.
 
 [Featured projects](#featured-projects) · [Experience](#experience) · [Tech stack](#tools-i-work-with) · [GitHub activity](#github-activity)
 
@@ -28,25 +28,29 @@ Part of my role is forward-deployed engineering. I work directly with community 
 
 ### Deploying a multi-service AI chat application
 
-`React` · `NGINX` · `Helm` · `Kubernetes` · Team proof of concept
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![NGINX](https://img.shields.io/badge/NGINX-19733A?style=flat-square&logo=nginx&logoColor=white) ![Helm](https://img.shields.io/badge/Helm-263C82?style=flat-square&logo=helm&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+
+*Team proof of concept*
 
 I built the customer chat UI and connected it to the backend through an NGINX proxy. I also contributed Helm deployment and ingress configuration, plus Make targets for rolling out PostgreSQL and inspecting logs. One change shows the work across layers, from the browser request to the service address inside Minikube. [Review my implementation](https://github.com/performance-ai-poc/poc/commit/97daff2024a433304cdb4916f516a316277cce44) · [Explore the repository](https://github.com/performance-ai-poc/poc)
 
 ### Documenting an unfamiliar SQL Server database
 
-`.NET 8` · `SQL Server` · `Docker`
+![.NET 8](https://img.shields.io/badge/.NET_8-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![SQL Server](https://img.shields.io/badge/SQL_Server-94373B?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-126BB6?style=flat-square&logo=docker&logoColor=white)
 
 When a database has no declared foreign key between two related tables, a schema export can miss an important part of how an application works. This read-only .NET tool extracts the schema, infers candidate relationships, and generates an entity-relationship diagram and per-table data dictionaries. The repository includes a Dockerized SQL Server demo with 24 seeded tables so you can inspect the output yourself. [Explore the SQL Server discovery tool](https://github.com/ananthsekar007/db-discovery-mssql)
 
 ### Implementing a GPU graph executor
 
-`CUDA` · `cuBLAS` · `Python` · ASU coursework
+![CUDA](https://img.shields.io/badge/CUDA-427900?style=flat-square&logo=nvidia&logoColor=white) ![cuBLAS](https://img.shields.io/badge/cuBLAS-427900?style=flat-square&logo=nvidia&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+
+*ASU coursework*
 
 Working from a course-provided runtime and test suite, I implemented GPU operators including ReLU, broadcasting, and reduction, integrated matrix multiplication through cuBLAS, and worked on executor memory planning. My commit history includes fixes for transposed matrix shapes and allocation for computed graph nodes. [Inspect the CUDA implementation](https://github.com/ananthsekar007/GPU-Graph-Executor/blob/main/src/gpu_op.cu) · [Explore the repository](https://github.com/ananthsekar007/GPU-Graph-Executor)
 
 ### Measuring LLM serving performance
 
-`PyTorch` · `vLLM` · `NVIDIA A100`
+![PyTorch](https://img.shields.io/badge/PyTorch-BA432C?style=flat-square&logo=pytorch&logoColor=white) ![vLLM](https://img.shields.io/badge/vLLM-1B6C90?style=flat-square) ![NVIDIA A100](https://img.shields.io/badge/NVIDIA_A100-427900?style=flat-square&logo=nvidia&logoColor=white)
 
 For an ASU systems course, I benchmarked GPT-2 inference on an NVIDIA A100. I compared KV caching, batch sizes, and serving engines while controlling prompt and output lengths. On the same 50-request workload, vLLM averaged **11,642 output tokens/s**, compared with **769 output tokens/s** for Hugging Face static batching at batch size 16. The repository includes the workload, timing scripts, and per-run results. [Explore the LLM serving benchmarks](https://github.com/ananthsekar007/LLM-Inference-Performance-Engine)
 
@@ -61,39 +65,107 @@ I helped migrate **2,000+ workloads** from on-premises VMware to AWS, automating
 **Full-Stack Developer · GogoSoon**  
 I led a four-person team that built an accounting module for HOA Messenger, a platform serving **10,000+ users**. We integrated ACH and Stripe payments using React, Node.js, and Spring Boot. On Mileage2Go, I developed a React interface that lets notaries calculate mileage from calendar imports. Alongside delivery, I mentored developers in test-driven development, CI/CD, and Git workflows.
 
-## Tools I work with
+<a id="tools-i-work-with"></a>
 
-### Languages and scripting
+## 🛠️ Tech stack
 
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/go/go-original.svg" alt="" width="22" height="22" />&nbsp;Go &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/typescript/typescript-original.svg" alt="" width="22" height="22" />&nbsp;TypeScript &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/javascript/javascript-original.svg" alt="" width="22" height="22" />&nbsp;JavaScript &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/python/python-original.svg" alt="" width="22" height="22" />&nbsp;Python &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/java/java-original.svg" alt="" width="22" height="22" />&nbsp;Java &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/csharp/csharp-original.svg" alt="" width="22" height="22" />&nbsp;C# &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/c/c-original.svg" alt="" width="22" height="22" />&nbsp;C &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/sqldeveloper/sqldeveloper-original.svg" alt="" width="22" height="22" />&nbsp;SQL &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/bash/bash-original.svg" alt="" width="22" height="22" />&nbsp;Bash &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/powershell/powershell-original.svg" alt="" width="22" height="22" />&nbsp;PowerShell
+**Languages and scripting**<br/>
+![Go](https://img.shields.io/badge/Go-007C91?style=flat-square&logo=go&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Java](https://img.shields.io/badge/Java-AD3827?style=flat-square&logo=openjdk&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-64328A?style=flat-square)
+![C](https://img.shields.io/badge/C-325982?style=flat-square&logo=c&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-375369?style=flat-square)
+![Bash](https://img.shields.io/badge/Bash-34463A?style=flat-square&logo=gnubash&logoColor=white)
+![PowerShell](https://img.shields.io/badge/PowerShell-1468A0?style=flat-square)
 
-### Web and application development
+**Web and application development**<br/>
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![React Native](https://img.shields.io/badge/React_Native-12617B?style=flat-square&logo=react&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-161616?style=flat-square&logo=nextdotjs&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-337A36?style=flat-square&logo=nodedotjs&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-34752E?style=flat-square&logo=springboot&logoColor=white)
+![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![GraphQL](https://img.shields.io/badge/GraphQL-AE217C?style=flat-square&logo=graphql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-096984?style=flat-square&logo=tailwindcss&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5C47BF?style=flat-square&logo=vite&logoColor=white)
+![Google Apps Script](https://img.shields.io/badge/Google_Apps_Script-3159A7?style=flat-square&logo=googleappsscript&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-5146BA?style=flat-square&logo=stripe&logoColor=white)
 
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/react/react-original.svg" alt="" width="22" height="22" />&nbsp;React &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/reactnative/reactnative-original.svg" alt="" width="22" height="22" />&nbsp;React&nbsp;Native &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/nextjs/nextjs-original.svg" alt="" width="22" height="22" />&nbsp;Next.js &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/nodejs/nodejs-original.svg" alt="" width="22" height="22" />&nbsp;Node.js &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/spring/spring-original.svg" alt="" width="22" height="22" />&nbsp;Spring&nbsp;Boot &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/dotnetcore/dotnetcore-original.svg" alt="" width="22" height="22" />&nbsp;.NET &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/graphql/graphql-plain.svg" alt="" width="22" height="22" />&nbsp;GraphQL &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/tailwindcss/tailwindcss-original.svg" alt="" width="22" height="22" />&nbsp;Tailwind&nbsp;CSS &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/vite/vite-original.svg" alt="" width="22" height="22" />&nbsp;Vite &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/googleappscript/googleappscript-original.svg" alt="" width="22" height="22" />&nbsp;Google&nbsp;Apps&nbsp;Script &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/stripe.svg" alt="" width="22" height="22" />&nbsp;Stripe
+**Databases and search**<br/>
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white)
+![Neo4j](https://img.shields.io/badge/Neo4j-286C91?style=flat-square&logo=neo4j&logoColor=white)
+![SQL Server](https://img.shields.io/badge/SQL_Server-94373B?style=flat-square)
+![MySQL](https://img.shields.io/badge/MySQL-236580?style=flat-square&logo=mysql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-166341?style=flat-square&logo=mongodb&logoColor=white)
+![OpenSearch](https://img.shields.io/badge/OpenSearch-135488?style=flat-square&logo=opensearch&logoColor=white)
 
-### Databases and search
+**Containers, infrastructure and delivery**<br/>
+![Docker](https://img.shields.io/badge/Docker-126BB6?style=flat-square&logo=docker&logoColor=white)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
+![Red Hat OpenShift](https://img.shields.io/badge/Red_Hat_OpenShift-B51E35?style=flat-square&logo=redhatopenshift&logoColor=white)
+![Terraform](https://img.shields.io/badge/Terraform-7142B5?style=flat-square&logo=terraform&logoColor=white)
+![AWS CDK](https://img.shields.io/badge/AWS_CDK-344456?style=flat-square)
+![CloudFormation](https://img.shields.io/badge/CloudFormation-963C6A?style=flat-square)
+![Bicep](https://img.shields.io/badge/Bicep-006D9D?style=flat-square)
+![CircleCI](https://img.shields.io/badge/CircleCI-263238?style=flat-square&logo=circleci&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-99433B?style=flat-square&logo=jenkins&logoColor=white)
+![Azure Pipelines](https://img.shields.io/badge/Azure_Pipelines-166AB0?style=flat-square)
+![GitLab CI/CD](https://img.shields.io/badge/GitLab_CI%2FCD-9E3A20?style=flat-square&logo=gitlab&logoColor=white)
+![Git](https://img.shields.io/badge/Git-BC4932?style=flat-square&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-24292F?style=flat-square&logo=github&logoColor=white)
+![GNU Make](https://img.shields.io/badge/GNU_Make-704562?style=flat-square&logo=gnu&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-F5C842?style=flat-square&logo=linux&logoColor=black)
+![VMware vSphere](https://img.shields.io/badge/VMware_vSphere-475A62?style=flat-square&logo=vmware&logoColor=white)
 
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/postgresql/postgresql-original.svg" alt="" width="22" height="22" />&nbsp;PostgreSQL &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/neo4j/neo4j-original.svg" alt="" width="22" height="22" />&nbsp;Neo4j &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/microsoftsqlserver/microsoftsqlserver-original.svg" alt="" width="22" height="22" />&nbsp;SQL&nbsp;Server &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/mysql/mysql-original.svg" alt="" width="22" height="22" />&nbsp;MySQL &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/mongodb/mongodb-original.svg" alt="" width="22" height="22" />&nbsp;MongoDB &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/opensearch-icon.svg" alt="" width="22" height="22" />&nbsp;OpenSearch
+**AWS services**<br/>
+![AWS](https://img.shields.io/badge/AWS-26384A?style=flat-square)
+![EC2](https://img.shields.io/badge/EC2-98570F?style=flat-square)
+![EKS](https://img.shields.io/badge/EKS-91511A?style=flat-square)
+![S3](https://img.shields.io/badge/S3-487324?style=flat-square)
+![CloudFront](https://img.shields.io/badge/CloudFront-7041A8?style=flat-square)
+![Lambda](https://img.shields.io/badge/Lambda-A34D11?style=flat-square)
+![API Gateway](https://img.shields.io/badge/API_Gateway-953C75?style=flat-square)
+![IAM](https://img.shields.io/badge/IAM-9F303B?style=flat-square)
+![SQS](https://img.shields.io/badge/SQS-933567?style=flat-square)
+![Route 53](https://img.shields.io/badge/Route_53-6343A2?style=flat-square)
+![Cognito](https://img.shields.io/badge/Cognito-9E3142?style=flat-square)
+![AppStream 2.0](https://img.shields.io/badge/AppStream_2.0-1B705D?style=flat-square)
+![DataSync](https://img.shields.io/badge/DataSync-407737?style=flat-square)
+![AWS MGN](https://img.shields.io/badge/AWS_MGN-406D52?style=flat-square)
+![Direct Connect](https://img.shields.io/badge/Direct_Connect-614298?style=flat-square)
+![Amazon FSx](https://img.shields.io/badge/Amazon_FSx-467624?style=flat-square)
 
-### Containers, infrastructure and delivery
+**Azure services**<br/>
+![Microsoft Azure](https://img.shields.io/badge/Microsoft_Azure-0078B5?style=flat-square)
+![Virtual Machines](https://img.shields.io/badge/Virtual_Machines-1B689E?style=flat-square)
+![Azure Functions](https://img.shields.io/badge/Azure_Functions-00758E?style=flat-square)
+![Azure Automation](https://img.shields.io/badge/Azure_Automation-315BA1?style=flat-square)
+![API Management](https://img.shields.io/badge/API_Management-7C467F?style=flat-square)
+![Virtual Networks](https://img.shields.io/badge/Virtual_Networks-176F83?style=flat-square)
+![Private Endpoints](https://img.shields.io/badge/Private_Endpoints-3B6397?style=flat-square)
+![Azure Policy](https://img.shields.io/badge/Azure_Policy-375A9E?style=flat-square)
 
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/docker/docker-original.svg" alt="" width="22" height="22" />&nbsp;Docker &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/kubernetes/kubernetes-original.svg" alt="" width="22" height="22" />&nbsp;Kubernetes &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/openshift.svg" alt="" width="22" height="22" />&nbsp;Red&nbsp;Hat&nbsp;OpenShift &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/terraform/terraform-original.svg" alt="" width="22" height="22" />&nbsp;Terraform &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/amazonwebservices/amazonwebservices-original.svg" alt="" width="22" height="22" />&nbsp;AWS&nbsp;CDK &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws-cloudformation.svg" alt="" width="22" height="22" />&nbsp;CloudFormation &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/azure/azure-original.svg" alt="" width="22" height="22" />&nbsp;Bicep &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/circleci/circleci-plain.svg" alt="" width="22" height="22" />&nbsp;CircleCI &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/jenkins/jenkins-original.svg" alt="" width="22" height="22" />&nbsp;Jenkins &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/azuredevops/azuredevops-original.svg" alt="" width="22" height="22" />&nbsp;Azure&nbsp;Pipelines &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/gitlab/gitlab-original.svg" alt="" width="22" height="22" />&nbsp;GitLab&nbsp;CI/CD &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/git/git-original.svg" alt="" width="22" height="22" />&nbsp;Git &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/github/github-original.svg" alt="" width="22" height="22" />&nbsp;GitHub &nbsp;·&nbsp; <img src="https://img.shields.io/badge/GNU-Make-77448A?logo=gnu" alt="GNU Make" height="20" /> &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/linux/linux-original.svg" alt="" width="22" height="22" />&nbsp;Linux &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/vsphere/vsphere-original.svg" alt="" width="22" height="22" />&nbsp;VMware&nbsp;vSphere
+**AI, ML and data tools**<br/>
+![Amazon Bedrock](https://img.shields.io/badge/Amazon_Bedrock-265565?style=flat-square)
+![Claude](https://img.shields.io/badge/Claude-93553D?style=flat-square&logo=claude&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-BA432C?style=flat-square&logo=pytorch&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
+![vLLM](https://img.shields.io/badge/vLLM-1B6C90?style=flat-square)
+![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-A24C19?style=flat-square&logo=jupyter&logoColor=white)
+![Vertex AI](https://img.shields.io/badge/Vertex_AI-3462A4?style=flat-square&logo=googlecloud&logoColor=white)
+![Kubeflow](https://img.shields.io/badge/Kubeflow-3266B4?style=flat-square&logo=kubeflow&logoColor=white)
 
-### AWS services
-
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/amazonwebservices/amazonwebservices-original.svg" alt="" width="22" height="22" />&nbsp;AWS &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws-ec2.svg" alt="" width="22" height="22" />&nbsp;EC2 &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws-eks.svg" alt="" width="22" height="22" />&nbsp;EKS &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws-s3.svg" alt="" width="22" height="22" />&nbsp;S3 &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws-cloudfront.svg" alt="" width="22" height="22" />&nbsp;CloudFront &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws-lambda.svg" alt="" width="22" height="22" />&nbsp;Lambda &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws-api-gateway.svg" alt="" width="22" height="22" />&nbsp;API&nbsp;Gateway &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws-iam.svg" alt="" width="22" height="22" />&nbsp;IAM &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws-sqs.svg" alt="" width="22" height="22" />&nbsp;SQS &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws-route53.svg" alt="" width="22" height="22" />&nbsp;Route&nbsp;53 &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws-cognito.svg" alt="" width="22" height="22" />&nbsp;Cognito &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/amazonwebservices/amazonwebservices-original.svg" alt="" width="22" height="22" />&nbsp;AppStream&nbsp;2.0 &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/amazonwebservices/amazonwebservices-original.svg" alt="" width="22" height="22" />&nbsp;DataSync &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/amazonwebservices/amazonwebservices-original.svg" alt="" width="22" height="22" />&nbsp;AWS&nbsp;MGN &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/amazonwebservices/amazonwebservices-original.svg" alt="" width="22" height="22" />&nbsp;Direct&nbsp;Connect &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/amazonwebservices/amazonwebservices-original.svg" alt="" width="22" height="22" />&nbsp;Amazon&nbsp;FSx
-
-### Azure services
-
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/azure/azure-original.svg" alt="" width="22" height="22" />&nbsp;Microsoft&nbsp;Azure &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/azure/azure-original.svg" alt="" width="22" height="22" />&nbsp;Virtual&nbsp;Machines &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/azure/azure-original.svg" alt="" width="22" height="22" />&nbsp;Azure&nbsp;Functions &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/azure/azure-original.svg" alt="" width="22" height="22" />&nbsp;Azure&nbsp;Automation &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/azure/azure-original.svg" alt="" width="22" height="22" />&nbsp;API&nbsp;Management &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/azure/azure-original.svg" alt="" width="22" height="22" />&nbsp;Virtual&nbsp;Networks &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/azure/azure-original.svg" alt="" width="22" height="22" />&nbsp;Private&nbsp;Endpoints &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/azure/azure-original.svg" alt="" width="22" height="22" />&nbsp;Azure&nbsp;Policy
-
-### AI, ML and data tools
-
-<img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/aws-bedrock.svg" alt="" width="22" height="22" />&nbsp;Amazon&nbsp;Bedrock &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/claude/claude-original.svg" alt="" width="22" height="22" />&nbsp;Claude &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/gilbarbara/logos@main/logos/langchain-icon.svg" alt="" width="22" height="22" />&nbsp;LangChain &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/pytorch/pytorch-original.svg" alt="" width="22" height="22" />&nbsp;PyTorch &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/huggingface/huggingface-original.svg" alt="" width="22" height="22" />&nbsp;Hugging&nbsp;Face &nbsp;·&nbsp; <img src="https://img.shields.io/badge/vLLM-237A85" alt="vLLM" height="20" /> &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/pandas/pandas-original.svg" alt="" width="22" height="22" />&nbsp;pandas &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/jupyter/jupyter-original.svg" alt="" width="22" height="22" />&nbsp;Jupyter &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/googlecloud/googlecloud-original.svg" alt="" width="22" height="22" />&nbsp;Vertex&nbsp;AI &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/kubeflow/kubeflow-original.svg" alt="" width="22" height="22" />&nbsp;Kubeflow
-
-### Testing and operations
-
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/cypressio/cypressio-original.svg" alt="" width="22" height="22" />&nbsp;Cypress &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/selenium/selenium-original.svg" alt="" width="22" height="22" />&nbsp;Selenium &nbsp;·&nbsp; <img src="https://img.shields.io/badge/Trivy-1647BB?logo=trivy" alt="Trivy" height="20" /> &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/okta/okta-original.svg" alt="" width="22" height="22" />&nbsp;Okta &nbsp;·&nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@master/icons/cloudflare/cloudflare-original.svg" alt="" width="22" height="22" />&nbsp;Cloudflare
+**Testing and operations**<br/>
+![Cypress](https://img.shields.io/badge/Cypress-1D5147?style=flat-square&logo=cypress&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-2E7537?style=flat-square&logo=selenium&logoColor=white)
+![Trivy](https://img.shields.io/badge/Trivy-244C90?style=flat-square&logo=trivy&logoColor=white)
+![Okta](https://img.shields.io/badge/Okta-2449A5?style=flat-square&logo=okta&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-A54D0D?style=flat-square&logo=cloudflare&logoColor=white)
 
 ## Teaching and technical interests
 
