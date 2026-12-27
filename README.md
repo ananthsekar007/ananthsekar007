@@ -8,7 +8,9 @@
 
 </div>
 
-I build software with nonprofits and community partners, from the first conversation about a workflow to the Go service and React interface that support it. I’m also pursuing my MS in Computer Science at Arizona State University, where I study distributed systems and ML serving.
+At ASU, I work as a forward-deployed engineer with nonprofits and community partners. I visit their offices, learn how staff do their work, and plan and deliver projects with them. Depending on the problem, that can mean systems engineering, cloud infrastructure, networking, or AI.
+
+I also develop Collaboratory, a platform by Avviato Inc., where I build Go services, React interfaces, and AI features and deploy them on Kubernetes. My background spans full-stack development, cloud and DevOps engineering, large-scale cloud migrations, and AI engineering. I’m pursuing my MS in Computer Science at ASU, with a focus on distributed systems and ML serving.
 
 [Featured projects](#featured-projects) · [Experience](#experience) · [Tech stack](#tools-i-work-with) · [GitHub activity](#github-activity)
 
