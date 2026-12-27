@@ -26,33 +26,31 @@ Part of my role is forward-deployed engineering. I work directly with community 
 
 ## Featured projects
 
-### Deploying a multi-service AI chat application
+### Performance AI · Observability for a multi-agent chat system
 
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![NGINX](https://img.shields.io/badge/NGINX-19733A?style=flat-square&logo=nginx&logoColor=white) ![Helm](https://img.shields.io/badge/Helm-263C82?style=flat-square&logo=helm&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white)
 
-*Team proof of concept*
+I designed the system architecture and led a team of **20+ members** on this research project with **Professor Hasan Davulcu at Arizona State University**. I coordinated delivery across the team and implemented the React chat interface, NGINX proxy, and parts of the Kubernetes deployment.
 
-I built the customer chat UI and connected it to the backend through an NGINX proxy. I also contributed Helm deployment and ingress configuration, plus Make targets for rolling out PostgreSQL and inspecting logs. One change shows the work across layers, from the browser request to the service address inside Minikube. [Review my implementation](https://github.com/performance-ai-poc/poc/commit/97daff2024a433304cdb4916f516a316277cce44) · [Explore the repository](https://github.com/performance-ai-poc/poc)
+The prototype lets researchers follow a request across an AI application. For example, a question about an order and its shipment can trigger both a database lookup and a shipment API call. A rule-based orchestrator routes the steps to agents that use tools exposed through MCP. OpenTelemetry traces connect those calls, and an operator dashboard compares recent telemetry with a baseline to surface drift. [Explore the research prototype](https://github.com/performance-ai-poc/poc) · [See the end-to-end demo](https://github.com/performance-ai-poc/poc/tree/main/demo)
 
-### Documenting an unfamiliar SQL Server database
+### SQL Server discovery · Mapping undocumented relationships
 
 ![.NET 8](https://img.shields.io/badge/.NET_8-512BD4?style=flat-square&logo=dotnet&logoColor=white) ![SQL Server](https://img.shields.io/badge/SQL_Server-94373B?style=flat-square) ![Docker](https://img.shields.io/badge/Docker-126BB6?style=flat-square&logo=docker&logoColor=white)
 
-When a database has no declared foreign key between two related tables, a schema export can miss an important part of how an application works. This read-only .NET tool extracts the schema, infers candidate relationships, and generates an entity-relationship diagram and per-table data dictionaries. The repository includes a Dockerized SQL Server demo with 24 seeded tables so you can inspect the output yourself. [Explore the SQL Server discovery tool](https://github.com/ananthsekar007/db-discovery-mssql)
+I built a read-only .NET tool for engineers taking over an unfamiliar SQL Server database. It extracts declared foreign keys, then looks for undocumented links where an ID column matches another table’s single-column primary key in both name and type. An optional check counts sampled values with no matching parent. The generated diagrams and data dictionaries distinguish declared relationships from inferred ones, so an engineer can decide which links to trust. [Explore the tool and its 24-table Docker demo](https://github.com/ananthsekar007/db-discovery-mssql)
 
-### Implementing a GPU graph executor
+### GPU graph executor · Running neural-network operations on CUDA
 
 ![CUDA](https://img.shields.io/badge/CUDA-427900?style=flat-square&logo=nvidia&logoColor=white) ![cuBLAS](https://img.shields.io/badge/cuBLAS-427900?style=flat-square&logo=nvidia&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 
-*ASU coursework*
+For an ASU systems course, I extended a Python computation-graph runtime to execute neural-network operations on a GPU. I implemented CUDA kernels for operations including ReLU, reductions, and softmax, and used cuBLAS for matrix multiplication. On the executor side, I implemented shape inference and allocation of GPU buffers for intermediate results, so repeated runs with the same input shapes can reuse those buffers. The course harness exercises the runtime by training logistic regression and a multilayer perceptron on MNIST. [Inspect the CUDA operators](https://github.com/ananthsekar007/GPU-Graph-Executor/blob/main/src/gpu_op.cu) · [Explore the executor](https://github.com/ananthsekar007/GPU-Graph-Executor)
 
-Working from a course-provided runtime and test suite, I implemented GPU operators including ReLU, broadcasting, and reduction, integrated matrix multiplication through cuBLAS, and worked on executor memory planning. My commit history includes fixes for transposed matrix shapes and allocation for computed graph nodes. [Inspect the CUDA implementation](https://github.com/ananthsekar007/GPU-Graph-Executor/blob/main/src/gpu_op.cu) · [Explore the repository](https://github.com/ananthsekar007/GPU-Graph-Executor)
-
-### Measuring LLM serving performance
+### LLM serving · Measuring the cost of static batching
 
 ![PyTorch](https://img.shields.io/badge/PyTorch-BA432C?style=flat-square&logo=pytorch&logoColor=white) ![vLLM](https://img.shields.io/badge/vLLM-1B6C90?style=flat-square) ![NVIDIA A100](https://img.shields.io/badge/NVIDIA_A100-427900?style=flat-square&logo=nvidia&logoColor=white)
 
-For an ASU systems course, I benchmarked GPT-2 inference on an NVIDIA A100. I compared KV caching, batch sizes, and serving engines while controlling prompt and output lengths. On the same 50-request workload, vLLM averaged **11,642 output tokens/s**, compared with **769 output tokens/s** for Hugging Face static batching at batch size 16. The repository includes the workload, timing scripts, and per-run results. [Explore the LLM serving benchmarks](https://github.com/ananthsekar007/LLM-Inference-Performance-Engine)
+I benchmarked GPT-2 on a single NVIDIA A100 to study how prompt length, KV caching, and batching affect inference. For the serving comparison, I ran the same 50 requests through Hugging Face static batching and vLLM, matching each request’s prompt and output lengths. The benchmark counts useful output tokens separately from extra tokens generated for shorter requests in a static batch. Across three timed runs, vLLM averaged **11,642 useful output tokens/s** versus **769** for static batches of 16 on this workload. [Inspect the benchmark and raw results](https://github.com/ananthsekar007/LLM-Inference-Performance-Engine)
 
 ## Experience
 
