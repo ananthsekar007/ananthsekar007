@@ -24,11 +24,11 @@ Part of my role is forward-deployed engineering. I work directly with community 
 
 ## Featured projects
 
-### Policy tracking for nonprofits
+### Deploying a multi-service AI chat application
 
-`Python` · `Federal Register` · `Community partnerships`
+`React` · `NGINX` · `Helm` · `Kubernetes` · Team proof of concept
 
-A housing nonprofit and a community health clinic can read the same week’s federal notices and care about entirely different items. **NewsLetterAI** groups organizations by service area, collects recent Federal Register notices, and produces a weekly file for review. Each entry keeps the agency, date, and original source together so a reviewer can decide what belongs in a briefing. [Explore NewsLetterAI](https://github.com/ananthsekar007/NewsLetterAI)
+I built the customer chat UI and connected it to the backend through an NGINX proxy. I also contributed Helm deployment and ingress configuration, plus Make targets for rolling out PostgreSQL and inspecting logs. One change shows the work across layers, from the browser request to the service address inside Minikube. [Review my implementation](https://github.com/performance-ai-poc/poc/commit/97daff2024a433304cdb4916f516a316277cce44) · [Explore the repository](https://github.com/performance-ai-poc/poc)
 
 ### Documenting an unfamiliar SQL Server database
 
@@ -36,11 +36,11 @@ A housing nonprofit and a community health clinic can read the same week’s fed
 
 When a database has no declared foreign key between two related tables, a schema export can miss an important part of how an application works. This read-only .NET tool extracts the schema, infers candidate relationships, and generates an entity-relationship diagram and per-table data dictionaries. The repository includes a Dockerized SQL Server demo with 24 seeded tables so you can inspect the output yourself. [Explore the SQL Server discovery tool](https://github.com/ananthsekar007/db-discovery-mssql)
 
-### Planning a cloud migration from dependency data
+### Implementing a GPU graph executor
 
-`Python` · `Neo4j` · `LangChain`
+`CUDA` · `cuBLAS` · `Python` · ASU coursework
 
-Two servers that look independent on a spreadsheet may need to move together. This Python pipeline loads a sample server inventory and its outbound dependencies into Neo4j, recommends target sizes, scores migration risk, and exports a wave plan. You can inspect the dependency graph alongside the final CSV to understand the proposed groupings. [Explore the migration planner](https://github.com/ananthsekar007/migration-planning-ai)
+Working from a course-provided runtime and test suite, I implemented GPU operators including ReLU, broadcasting, and reduction, integrated matrix multiplication through cuBLAS, and worked on executor memory planning. My commit history includes fixes for transposed matrix shapes and allocation for computed graph nodes. [Inspect the CUDA implementation](https://github.com/ananthsekar007/GPU-Graph-Executor/blob/main/src/gpu_op.cu) · [Explore the repository](https://github.com/ananthsekar007/GPU-Graph-Executor)
 
 ### Measuring LLM serving performance
 
