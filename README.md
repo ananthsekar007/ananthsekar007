@@ -16,13 +16,13 @@ I also develop **Collaboratory**, a platform by Avviato Inc., where I build Go s
 
 | Product engineering | Cloud migration | Infrastructure automation |
 | --- | --- | --- |
-| **120,000 requests/day** with **p99 under 50 ms** on Collaboratory by Avviato Inc. | **2,000+ workloads** moved from VMware to AWS with my team at Presidio | **$20,000/month saved** through AWS and Azure automation at Presidio |
+| **120,000 requests/day** with **p95 under 50 ms** and **p99 under 100 ms** on Collaboratory by Avviato Inc. | **2,000+ workloads** moved from VMware to AWS with my team at Presidio, cutting annual hosting cost by **53%** | **$20,000/month saved** through Azure FinOps automation at Presidio |
 
 ## My work on the Social Embeddedness team
 
-On **Collaboratory**, my work spans Go services, React interfaces, and the CircleCI pipelines that deploy changes to Kubernetes. Across my ASU projects, I work with PostgreSQL, graph databases, and AI applications.
+On **Collaboratory**, my work spans Go services, React interfaces, and the CircleCI pipelines that deploy changes to Kubernetes. I co-designed and built an event-driven cache re-warming platform (Go, RabbitMQ, Redis, PostgreSQL) that lifted the visitor cache hit rate from **66–78% to 89–91%** and cut Aurora Serverless v2 capacity by **36%**. I also co-architected the move of **12 production services** from HashiCorp Nomad to Amazon EKS, with Helm charts and HPA and KEDA autoscaling in place of always-on services, and set up Playwright end-to-end tests that cut manual release validation from **20+ hours to 2–3 hours**. Across my ASU projects, I work with PostgreSQL, graph databases, and AI applications.
 
-Part of my role is forward-deployed engineering. I work directly with community partners to understand their day-to-day processes, build a first version, and review it with the people who will use it. One example is a Google Workspace add-on for contact logging. I built and locally tested an initial version with a Node.js backend. The design lets a staff member choose the family associated with a contact and record the interaction from their existing workspace. Getting that right involves sitting down with the partner to verify how staff, families, and contact records relate in their database.
+Part of my role is forward-deployed engineering. I work directly with community partners to understand their day-to-day processes, build a first version, and review it with the people who will use it. One example is a Google Workspace add-on for contact logging. I built and locally tested an initial version with a Node.js backend. The design lets a staff member choose the family associated with a contact and record the interaction from their existing workspace. Getting that right involves sitting down with the partner to verify how staff, families, and contact records relate in their database. Other partner projects include an LLM application that turns caseworker notes into structured summaries and action items backed by exact quotes, saving caseworkers about **5 hours per week**, and a financial reporting pipeline for a university leadership team.
 
 ## Featured projects
 
@@ -40,6 +40,18 @@ Part of my role is forward-deployed engineering. I work directly with community 
 I designed the system architecture and led a team of **20+ members** on this research project with **Professor Hasan Davulcu at Arizona State University**. I owned the end-to-end architecture and implementation across the AI agent workflows, backend services, MCP tool integration, observability and drift analytics, React interfaces, and Kubernetes deployment, while coordinating deliverables across the team.
 
 The prototype lets researchers follow a request across an AI application. For example, a question about an order and its shipment can trigger both a database lookup and a shipment API call. A rule-based orchestrator routes the steps to agents that use tools exposed through MCP. OpenTelemetry traces connect those calls, and an operator dashboard compares recent telemetry with a baseline to surface drift. [Explore the research prototype](https://github.com/performance-ai-poc/poc) · [See the end-to-end demo](https://github.com/performance-ai-poc/poc/tree/main/demo)
+
+### YoDb (AQL) · A typed query layer for heterogeneous RAG
+
+**Retrieval and planning**<br/>
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white) ![pgvector](https://img.shields.io/badge/pgvector-375369?style=flat-square) ![Apache AGE](https://img.shields.io/badge/Apache_AGE-375369?style=flat-square) ![Cypher](https://img.shields.io/badge/Cypher-375369?style=flat-square) ![Typed IR](https://img.shields.io/badge/Typed_IR-375369?style=flat-square) ![Validate-and-Repair](https://img.shields.io/badge/Validate--and--Repair-375369?style=flat-square) ![MCP](https://img.shields.io/badge/MCP-375369?style=flat-square)
+
+**Evaluation**<br/>
+![vLLM](https://img.shields.io/badge/vLLM-375369?style=flat-square) ![Yelp Open Dataset](https://img.shields.io/badge/Yelp_Open_Dataset-375369?style=flat-square) ![pytest](https://img.shields.io/badge/pytest-3776AB?style=flat-square&logo=pytest&logoColor=white)
+
+With two teammates in ASU's CSE 598 (Data-Intensive Systems for Machine Learning), I built a read-only query layer for AI agents whose evidence spans relational tables, vector indexes, and graphs in PostgreSQL. The model writes a small JSON plan against a catalog. The plan is validated before anything runs, coded errors go back to the model for repair, and a valid plan compiles to SQL, pgvector, or Cypher. I designed the typed intermediate representation and its validator, and built the validate-and-repair loop and the three compilers.
+
+On 206 held-out questions over a 100,000-review Yelp sample, the typed planner reached an answer-set F1 of **0.925**, against **0.852** for a tool-calling agent and **0.808** for a router. It sent no invalid query to the database, where the tool agent had 25.8% of its statements rejected, and used a third of the tool agent's prompt tokens. The lead over the tool agent is directional, since the confidence intervals overlap. [Explore the engine and benchmark](https://github.com/rohithputha/YoDb)
 
 ### SQL Server discovery · Mapping undocumented relationships
 
@@ -77,10 +89,10 @@ I benchmarked GPT-2 on a single NVIDIA A100 to study how prompt length, KV cachi
 I work on Collaboratory by Avviato Inc. and build software with nonprofits and community partners.
 
 **Cloud Engineer · Presidio**  
-I helped migrate **2,000+ workloads** from on-premises VMware to AWS, automating provisioning with Terraform, Jenkins, and Python. I built serverless automation that reduced AWS and Azure costs by **$20,000 per month** and deployed an Amazon AppStream 2.0 environment for **10,000+ users**. I also worked on retrieval-augmented generation with Nasuni Edge Storage and Amazon Bedrock, using React and Node.js to bring document search into a web application.
+I was a delivery lead on an 8-month migration of **2,000+ workloads** from on-premises VMware to AWS, which cut the client's annual hosting cost from $20 million to $9.33 million, and I automated provisioning with Terraform, Jenkins, and Make. I built a rule-based FinOps engine on Azure Functions that finds stale servers and reduced Azure costs by **$20,000 per month**. I replaced always-on Citrix systems with Amazon AppStream 2.0 Multi-Session fleets, cutting compute capacity by **more than 50%**. I also built a retrieval-augmented generation proof of concept that connects Nasuni Edge Appliances to Amazon Bedrock Knowledge Bases, with a React and Node.js interface for document search.
 
 **Full-Stack Developer · GogoSoon**  
-I led a four-person team that built an accounting module for HOA Messenger, a platform serving **10,000+ users**. We integrated ACH and Stripe payments using React, Node.js, and Spring Boot. On Mileage2Go, I developed a React interface that lets notaries calculate mileage from calendar imports. Alongside delivery, I mentored developers in test-driven development, CI/CD, and Git workflows.
+I led a four-person team that built an accounting module for HOA Messenger, a platform with **10,000+ daily active users**. We integrated ACH and Stripe payments using React, Node.js, and Spring Boot. On Mileage2Go, I developed a React interface that lets notaries calculate mileage from calendar imports. Alongside delivery, I mentored 8+ developers in test-driven development, CI/CD, and Git workflows.
 
 <a id="tools-i-work-with"></a>
 
@@ -111,13 +123,18 @@ I led a four-person team that built an accounting module for HOA Messenger, a pl
 ![Google Apps Script](https://img.shields.io/badge/Google_Apps_Script-3159A7?style=flat-square&logo=googleappsscript&logoColor=white)
 ![Stripe](https://img.shields.io/badge/Stripe-5146BA?style=flat-square&logo=stripe&logoColor=white)
 
-**Databases and search**<br/>
+**Databases, search and messaging**<br/>
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white)
 ![Neo4j](https://img.shields.io/badge/Neo4j-286C91?style=flat-square&logo=neo4j&logoColor=white)
 ![SQL Server](https://img.shields.io/badge/SQL_Server-94373B?style=flat-square)
 ![MySQL](https://img.shields.io/badge/MySQL-236580?style=flat-square&logo=mysql&logoColor=white)
 ![MongoDB](https://img.shields.io/badge/MongoDB-166341?style=flat-square&logo=mongodb&logoColor=white)
 ![OpenSearch](https://img.shields.io/badge/OpenSearch-135488?style=flat-square&logo=opensearch&logoColor=white)
+![pgvector](https://img.shields.io/badge/pgvector-375369?style=flat-square)
+![Apache AGE](https://img.shields.io/badge/Apache_AGE-375369?style=flat-square)
+![Amazon Redshift](https://img.shields.io/badge/Amazon_Redshift-375369?style=flat-square)
+![Redis](https://img.shields.io/badge/Redis-375369?style=flat-square)
+![RabbitMQ](https://img.shields.io/badge/RabbitMQ-375369?style=flat-square)
 
 **Containers, infrastructure and delivery**<br/>
 ![Docker](https://img.shields.io/badge/Docker-126BB6?style=flat-square&logo=docker&logoColor=white)
@@ -136,6 +153,11 @@ I led a four-person team that built an accounting module for HOA Messenger, a pl
 ![GNU Make](https://img.shields.io/badge/GNU_Make-704562?style=flat-square&logo=gnu&logoColor=white)
 ![Linux](https://img.shields.io/badge/Linux-F5C842?style=flat-square&logo=linux&logoColor=black)
 ![VMware vSphere](https://img.shields.io/badge/VMware_vSphere-475A62?style=flat-square&logo=vmware&logoColor=white)
+![Helm](https://img.shields.io/badge/Helm-375369?style=flat-square)
+![KEDA](https://img.shields.io/badge/KEDA-375369?style=flat-square)
+![Argo CD](https://img.shields.io/badge/Argo_CD-375369?style=flat-square)
+![HashiCorp Nomad](https://img.shields.io/badge/HashiCorp_Nomad-375369?style=flat-square)
+![Consul](https://img.shields.io/badge/Consul-375369?style=flat-square)
 
 **AWS services**<br/>
 ![AWS](https://img.shields.io/badge/AWS-26384A?style=flat-square)
@@ -154,6 +176,11 @@ I led a four-person team that built an accounting module for HOA Messenger, a pl
 ![AWS MGN](https://img.shields.io/badge/AWS_MGN-406D52?style=flat-square)
 ![Direct Connect](https://img.shields.io/badge/Direct_Connect-614298?style=flat-square)
 ![Amazon FSx](https://img.shields.io/badge/Amazon_FSx-467624?style=flat-square)
+![Aurora Serverless v2](https://img.shields.io/badge/Aurora_Serverless_v2-375369?style=flat-square)
+![ElastiCache](https://img.shields.io/badge/ElastiCache-375369?style=flat-square)
+![ECR](https://img.shields.io/badge/ECR-375369?style=flat-square)
+![CloudWatch](https://img.shields.io/badge/CloudWatch-375369?style=flat-square)
+![Parameter Store](https://img.shields.io/badge/Parameter_Store-375369?style=flat-square)
 
 **Azure services**<br/>
 ![Microsoft Azure](https://img.shields.io/badge/Microsoft_Azure-0078B5?style=flat-square)
@@ -176,6 +203,8 @@ I led a four-person team that built an accounting module for HOA Messenger, a pl
 ![Jupyter](https://img.shields.io/badge/Jupyter-A24C19?style=flat-square&logo=jupyter&logoColor=white)
 ![Vertex AI](https://img.shields.io/badge/Vertex_AI-3462A4?style=flat-square&logo=googlecloud&logoColor=white)
 ![Kubeflow](https://img.shields.io/badge/Kubeflow-3266B4?style=flat-square&logo=kubeflow&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-375369?style=flat-square)
+![MCP](https://img.shields.io/badge/MCP-375369?style=flat-square)
 
 **Testing and operations**<br/>
 ![Cypress](https://img.shields.io/badge/Cypress-1D5147?style=flat-square&logo=cypress&logoColor=white)
@@ -183,12 +212,14 @@ I led a four-person team that built an accounting module for HOA Messenger, a pl
 ![Trivy](https://img.shields.io/badge/Trivy-244C90?style=flat-square&logo=trivy&logoColor=white)
 ![Okta](https://img.shields.io/badge/Okta-2449A5?style=flat-square&logo=okta&logoColor=white)
 ![Cloudflare](https://img.shields.io/badge/Cloudflare-A54D0D?style=flat-square&logo=cloudflare&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-375369?style=flat-square)
+![OpenTelemetry](https://img.shields.io/badge/OpenTelemetry-375369?style=flat-square)
 
 ## Teaching and technical interests
 
-I’ve taught Spring Boot to more than 20 learners, coached developers on test-driven development, and given guest lectures on cloud engineering and DevOps. My graduate interests include distributed systems, databases, and ML serving. I’m especially interested in how a design decision shows up in measurements, whether that’s a change in tail latency, GPU throughput, or the monthly cloud bill.
+I’ve taught Spring Boot to more than 20 learners, coached developers on test-driven development, and given guest lectures on cloud engineering and DevOps at Mailam Engineering College and St. Joseph's College of Engineering. My graduate interests include distributed systems, databases, and ML serving. I’m especially interested in how a design decision shows up in measurements, whether that’s a change in tail latency, GPU throughput, or the monthly cloud bill.
 
-**Certifications** · Microsoft Certified Azure Administrator Associate · Red Hat Certified OpenShift Administrator
+**Certifications** · Red Hat Certified OpenShift Administrator (Jul 2024 – Jul 2027) · Microsoft Certified: Azure Administrator Associate (Jan 2024 – Jan 2025)
 
 ## GitHub activity
 
